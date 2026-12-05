@@ -36,3 +36,12 @@ class LedgerEntry(Base):
     order_id = Column(Integer, ForeignKey("orders.id"), nullable=True)
     provider_ref = Column(String, unique=True, nullable=True)  # Prevents duplicate webhooks
     created_at = Column(DateTime, default=datetime.utcnow)
+
+    class OrderItem(Base):
+    __tablename__ = "order_items"
+    id = Column(Integer, primary_key=True, index=True)
+    order_id = Column(Integer, ForeignKey("orders.id"), nullable=False)
+    sku = Column(String, ForeignKey("products.sku"), nullable=False)
+    requested_qty = Column(Integer, nullable=False)
+    ship_qty = Column(Integer, nullable=False)
+    unit_price_paise = Column(Integer, nullable=False)

@@ -1,12 +1,12 @@
 import os
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from .db import Base, engine, get_db
-from .models import Product, Customer, Order, LedgerEntry
+from .models import Product, Customer, Order, OrderItem, LedgerEntry
 from .logic import get_customer_balance_paise, evaluate_credit
 
 Base.metadata.create_all(bind=engine)
@@ -68,7 +68,7 @@ def seed_data(db: Session = Depends(get_db)):
 
 class OrderItemIn(BaseModel):
     sku: str
-    qty: int
+    qty: int = Field(gt=0)
 
 
 class OrderCheckIn(BaseModel):
@@ -80,6 +80,14 @@ class CreateOrderIn(BaseModel):
     idempotency_key: str
     customer_id: int
     items: list[OrderItemIn]
+
+
+class RecordPaymentIn(BaseModel):
+    customer_id: int
+    amount_paise: int = Field(gt=0)
+    provider_ref: str
+    method: str = "upi"
+    order_id: int | None = None
 
 
 @app.post("/api/orders/evaluate")
@@ -132,6 +140,20 @@ def create_order(payload: CreateOrderIn, db: Session = Depends(get_db)):
         status="PENDING_APPROVAL",
     )
     db.add(order)
+    db.flush()
+
+    for line in eval_res["items"]:
+        prod = db.query(Product).filter(Product.sku == line["sku"]).first()
+        db.add(
+            OrderItem(
+                order_id=order.id,
+                sku=line["sku"],
+                requested_qty=line["requested"],
+                ship_qty=line["available_to_ship"],
+                unit_price_paise=prod.price_paise,
+            )
+        )
+
     db.commit()
     db.refresh(order)
     return {"order_id": order.id, "status": order.status, "total_paise": order.total_paise, "evaluation": eval_res}
@@ -145,6 +167,13 @@ def approve_order(order_id: int, db: Session = Depends(get_db)):
     if order.status == "APPROVED":
         return {"order_id": order.id, "status": order.status, "already_approved": True}
 
+    items = db.query(OrderItem).filter(OrderItem.order_id == order.id).all()
+    for it in items:
+        prod = db.query(Product).filter(Product.sku == it.sku).first()
+        if not prod or prod.stock_qty < it.ship_qty:
+            raise HTTPException(status_code=409, detail=f"Insufficient stock for {it.sku}")
+        prod.stock_qty -= it.ship_qty
+
     order.status = "APPROVED"
     db.add(
         LedgerEntry(
@@ -157,6 +186,38 @@ def approve_order(order_id: int, db: Session = Depends(get_db)):
     )
     db.commit()
     return {"order_id": order.id, "status": order.status, "debited_paise": order.total_paise}
+
+
+@app.post("/api/payments/record")
+def record_payment(payload: RecordPaymentIn, db: Session = Depends(get_db)):
+    customer = db.query(Customer).filter(Customer.id == payload.customer_id).first()
+    if not customer:
+        raise HTTPException(status_code=404, detail="Customer not found")
+
+    existing = db.query(LedgerEntry).filter(LedgerEntry.provider_ref == payload.provider_ref).first()
+    if existing:
+        return {
+            "status": "duplicate_ignored",
+            "customer_id": customer.id,
+            "balance_paise": get_customer_balance_paise(db, customer.id),
+        }
+
+    db.add(
+        LedgerEntry(
+            customer_id=customer.id,
+            entry_type="credit",
+            amount_paise=payload.amount_paise,
+            order_id=payload.order_id,
+            provider_ref=payload.provider_ref,
+        )
+    )
+    db.commit()
+    return {
+        "status": "recorded",
+        "customer_id": customer.id,
+        "credited_paise": payload.amount_paise,
+        "balance_paise": get_customer_balance_paise(db, customer.id),
+    }
 
 
 @app.get("/api/ledger/{customer_id}")

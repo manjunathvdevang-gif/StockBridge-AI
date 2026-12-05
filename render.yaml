@@ -11,8 +11,8 @@ services:
     rootDir: backend
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
-    healthCheckPath: /healthz
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.7"
@@ -22,7 +22,13 @@ services:
           property: connectionString
       - key: CORS_ORIGINS
         value: "https://stock-bridge-ai.vercel.app,http://localhost:5173"
+      - key: ENVIRONMENT
+        value: "production"
+      - key: JWT_SECRET_KEY
+        generateValue: true
       - key: GEMINI_API_KEY
         sync: false
-      - key: RAZORPAY_WEBHOOK_SECRET
-        sync: false
+      - key: ALLOW_DEMO_FRONTEND_COMPAT
+        value: "true"
+      - key: AUTO_SEED
+        value: "true"

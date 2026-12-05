@@ -1,0 +1,26 @@
+{
+  "appTitle": "StockBridge AI",
+  "appSubtitle": "भारतीय थोक व्यापार का डिजिटल मुनीम",
+  "nav": {
+    "dashboard": "डैशबोर्ड",
+    "enquiries": "पूछताछ और चैट",
+    "orders": "ऑर्डर और खाता",
+    "catalogue": "कैटलॉग",
+    "audit": "ऑडिट और रिकवरी",
+    "insights": "इनसाइट्स"
+  },
+  "kpi": {
+    "pendingApprovals": "लंबित स्वीकृतियां",
+    "ordersToday": "आज के ऑर्डर",
+    "creditProtected": "सुरक्षित क्रेडिट सीमा",
+    "avgExtraction": "सटीकता दर"
+  },
+  "actions": {
+    "approve": "स्वीकृत करें",
+    "modify": "संशोधित कर स्वीकृत करें",
+    "reject": "रोकें / अस्वीकार",
+    "previewQuote": "कोटेशन देखें",
+    "simulateCrash": "फ़ेलियर टेस्ट करें",
+    "retryStep": "सुरक्षित पुनः प्रयास"
+  }
+}

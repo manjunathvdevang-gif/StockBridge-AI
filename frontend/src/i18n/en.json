@@ -1,0 +1,26 @@
+{
+  "appTitle": "StockBridge AI",
+  "appSubtitle": "Digital Munim for Indian Wholesale",
+  "nav": {
+    "dashboard": "Dashboard",
+    "enquiries": "Enquiries & Chat",
+    "orders": "Orders & Khata",
+    "catalogue": "Catalogue",
+    "audit": "Audit & Recovery",
+    "insights": "Insights"
+  },
+  "kpi": {
+    "pendingApprovals": "Pending Approvals",
+    "ordersToday": "Orders Processed",
+    "creditProtected": "Credit Exposure Guarded",
+    "avgExtraction": "Extraction Accuracy"
+  },
+  "actions": {
+    "approve": "Approve & Execute",
+    "modify": "Modify & Approve",
+    "reject": "Hold / Reject",
+    "previewQuote": "Quotation Preview",
+    "simulateCrash": "Simulate Saga Failure",
+    "retryStep": "Retry Safely"
+  }
+}

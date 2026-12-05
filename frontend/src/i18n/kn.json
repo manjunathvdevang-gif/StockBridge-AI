@@ -1,0 +1,26 @@
+{
+  "appTitle": "StockBridge AI",
+  "appSubtitle": "ಭಾರತೀಯ ಹೋಲ್‌ಸೇಲ್ ಡಿಜಿಟಲ್ ಮುನಿಂ",
+  "nav": {
+    "dashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+    "enquiries": "ವಿಚಾರಣೆ ಮತ್ತು ಚಾಟ್",
+    "orders": "ಆರ್ಡರ್ ಮತ್ತು ಖಾತಾ",
+    "catalogue": "ಕ್ಯಾಟಲಾಗ್",
+    "audit": "ಆಡಿಟ್ ಮತ್ತು ರಿಕವರಿ",
+    "insights": "ಒಳನೋಟಗಳು"
+  },
+  "kpi": {
+    "pendingApprovals": "ಬಾಕಿ ಅನುಮೋದನೆಗಳು",
+    "ordersToday": "ಇಂದಿನ ಆರ್ಡರ್‌ಗಳು",
+    "creditProtected": "ರಕ್ಷಿತ ಕ್ರೆಡಿಟ್ ಮಿತಿ",
+    "avgExtraction": "ನಿಖರತೆ ದರ"
+  },
+  "actions": {
+    "approve": "ಅನುಮೋದಿಸಿ",
+    "modify": "ತಿದ್ದುಪಡಿ ಮತ್ತು ಅನುಮೋದನೆ",
+    "reject": "ತಡೆಹಿಡಿಯಿರಿ",
+    "previewQuote": "ಕೊಟೇಶನ್ ನೋಡಿ",
+    "simulateCrash": "ದೋಷ ಪರೀಕ್ಷೆ",
+    "retryStep": "ಮರುಪ್ರಯತ್ನಿಸಿ"
+  }
+}

@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     JWT_SECRET_KEY: str = "dev-only-change-in-production-secret-key-min-32-chars"
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 720
-    CORS_ORIGINS: str = "https://stock-bridge-ai.vercel.app,http://localhost:5173,http://127.0.0.1:5173"
+    CORS_ORIGINS: str = "https://stock-bridge-ai.vercel.app,http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174"
     ALLOW_DEMO_FRONTEND_COMPAT: bool = True
     AUTO_SEED: bool = True
 
